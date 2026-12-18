@@ -1,0 +1,147 @@
+# Locks one issue day in the bucket.  Scheduled runs (switched on by Nir on
+# 15 Nov 2026) and manual runs with "dry run" ticked store under dryrun/.
+# Only a manual run with "dry run" unticked writes under locked/.
+# Every run, whatever the lock step reports ("already locked", "incomplete", ...):
+# 1. Freeze observations: one EEA download, freezes day D-3 (and any older day
+#    still missing) and leaves the lock-time tail for the lock step.
+# 2. Lock.  3. Timestamp.  4. Score the targets whose observation day is frozen.
+# The steps after the first run even if an earlier one failed.
+# Action versions were written on 15 Nov 2026 from memory.
+name: Lock issue day
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Issue date YYYY-MM-DD (empty = today, UTC)"
+        required: false
+        default: ""
+      countries:
+        description: "CAMS: comma-separated countries (empty = all)"
+        required: false
+        default: ""
+      eea_countries:
+        description: "EEA: comma-separated ISO codes (empty = all)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run (store under dryrun/)"
+        type: boolean
+        default: true
+  # No GitHub schedule: the lock is started only by the Cloudflare Worker
+  # (trigger/), every 30 minutes 07:07-13:37 UTC.  GitHub ran its own schedule
+  # late (e.g. 2 Dec 04:11 and 4 Dec 06:57 UTC), which then made the day's
+  # observation freeze outside the Worker's runs (removed 7 Dec 2026).
+
+permissions:
+  contents: write   # the "Publish records" step pushes to the records branch
+
+concurrency:
+  group: lock-day
+  cancel-in-progress: false
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+      - run: pip install -r requirements.txt
+      - name: Freeze observations
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          RUN_DATE: ${{ inputs.date }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -- --out freeze_out
+          if [ -n "$RUN_DATE" ]; then set -- "$@" --date "$RUN_DATE"; fi
+          if [ "$DRY_RUN" != "false" ]; then set -- "$@" --dry-run; fi
+          python -m eaqf.obs_freeze "$@"
+      - name: Lock
+        if: ${{ !cancelled() }}
+        env:
+          ADS_API_URL: ${{ secrets.ADS_API_URL }}
+          ADS_API_KEY: ${{ secrets.ADS_API_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          ARCHIVE_R2_ACCESS_KEY_ID: ${{ secrets.ARCHIVE_R2_ACCESS_KEY_ID }}
+          ARCHIVE_R2_SECRET_ACCESS_KEY: ${{ secrets.ARCHIVE_R2_SECRET_ACCESS_KEY }}
+          ARCHIVE_R2_BUCKET: ${{ vars.ARCHIVE_R2_BUCKET }}
+          LOCK_RAW_STEP: ${{ vars.LOCK_RAW_STEP }}
+          RUN_DATE: ${{ inputs.date }}
+          COUNTRIES: ${{ inputs.countries }}
+          EEA_COUNTRIES: ${{ inputs.eea_countries }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -- --out lock_out
+          if [ -n "$RUN_DATE" ]; then set -- "$@" --date "$RUN_DATE"; fi
+          if [ -n "$COUNTRIES" ]; then set -- "$@" --countries "$COUNTRIES"; fi
+          if [ -n "$EEA_COUNTRIES" ]; then set -- "$@" --eea-countries "$EEA_COUNTRIES"; fi
+          if [ "$DRY_RUN" != "false" ]; then set -- "$@" --dry-run; fi
+          # option B (RAW step, G locked with the day): only when the repository variable LOCK_RAW_STEP is "true"
+          if [ "$LOCK_RAW_STEP" = "true" ]; then set -- "$@" --raw-step; fi
+          set +e
+          python -m eaqf.lock_day "$@"
+          code=$?
+          if [ $code -eq 3 ]; then echo "::notice::Forecast not available yet"; exit 0; fi
+          if [ $code -eq 4 ]; then echo "::warning::Deadline passed; day not locked"; exit 0; fi
+          exit $code
+      # External timestamp of the manifest (OpenTimestamps).  A failure here does
+      # not undo the lock; the proof can be made later from the stored manifest,
+      # but then it only proves the later time.
+      - name: Timestamp the manifest
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          m=$(ls lock_out/manifest_*.json 2>/dev/null | head -1)
+          if [ -z "$m" ]; then echo "no new manifest; nothing to timestamp"; exit 0; fi
+          pip install -r requirements-ots.txt
+          ots stamp "$m"
+          ots info "$m.ots" | head -20
+          day=$(basename "$m" .json); day=${day#manifest_}
+          set -- put locked "$day" "$m.ots"
+          if [ "$DRY_RUN" != "false" ]; then set -- "$@" --dry-run; fi
+          python -m eaqf.store "$@"
+      # Scores every target whose observation day is frozen and not yet scored, from the
+      # frozen files (no download).  Harmless to run twice; score.yml does the same.
+      - name: Score from frozen observations
+        if: ${{ !cancelled() }}
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -- --out score_out
+          if [ "$DRY_RUN" != "false" ]; then set -- "$@" --dry-run; fi
+          python -m eaqf.score_run "$@"
+      # Public record (protocol §5): manifests, proofs, scores and the board are
+      # committed to the "records" branch.  Non-fatal: it never affects the lock.
+      - name: Publish records
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set --
+          if [ "$DRY_RUN" != "false" ]; then set -- --dry-run; fi
+          .github/publish_records.sh "$@"

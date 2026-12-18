@@ -1,0 +1,44 @@
+# Read-only diagnostics on stored files: CAMS-MOS coverage by country, and
+# whether stations that lost CAMS-MOS still had EEA observations.
+name: Coverage diagnosis
+
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: "First issue date YYYY-MM-DD"
+        required: true
+      to:
+        description: "Last issue date YYYY-MM-DD"
+        required: true
+      reference:
+        description: "Issue day with normal coverage"
+        required: true
+      target:
+        description: "Issue day with low coverage (must have a stored lock)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Diagnose
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+          REF: ${{ inputs.reference }}
+          TGT: ${{ inputs.target }}
+        run: python -m eaqf.coverage_diag --from "$FROM" --to "$TO" --reference "$REF" --target "$TGT"

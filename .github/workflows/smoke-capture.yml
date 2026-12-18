@@ -1,0 +1,71 @@
+# Manual test of the CAMS capture and the EEA observation capture: retrieves
+# one day of forecasts and three days of observations for a few countries and
+# prints summaries.  Publishes nothing.  Run it from the Actions tab.
+# Action versions were written on 15 Nov 2026 from memory; update if GitHub
+# reports them as deprecated.
+name: Smoke test - CAMS and EEA capture
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Run date YYYY-MM-DD (empty = today, UTC)"
+        required: false
+        default: ""
+      countries:
+        description: "CAMS: comma-separated countries (empty = all)"
+        required: false
+        default: "luxembourg,austria"
+      eea_countries:
+        description: "EEA: comma-separated ISO codes (empty = all)"
+        required: false
+        default: "LU,AT"
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - name: Capture
+        env:
+          ADS_API_URL: ${{ secrets.ADS_API_URL }}
+          ADS_API_KEY: ${{ secrets.ADS_API_KEY }}
+          RUN_DATE: ${{ inputs.date }}
+          COUNTRIES: ${{ inputs.countries }}
+        run: |
+          set -- --out capture_out
+          if [ -n "$RUN_DATE" ]; then set -- "$@" --date "$RUN_DATE"; fi
+          if [ -n "$COUNTRIES" ]; then set -- "$@" --countries "$COUNTRIES"; fi
+          python -m eaqf.capture_cams "$@" | tee capture_summary.json
+          echo "--- files in archive (first 20) ---"
+          python -c "import zipfile,glob; z=zipfile.ZipFile(glob.glob('capture_out/*.zip')[0]); n=z.namelist(); print(len(n),'files'); print('\n'.join(n[:20]))"
+          echo "--- first lines of the table ---"
+          head -5 capture_out/cams_*.csv
+      - name: Capture EEA observations (last 72 hours)
+        if: always()
+        env:
+          EEA_COUNTRIES: ${{ inputs.eea_countries }}
+        run: |
+          set -- --out eea_out --hours 72
+          if [ -n "$EEA_COUNTRIES" ]; then set -- "$@" --countries "$EEA_COUNTRIES"; fi
+          python -m eaqf.capture_eea "$@" | tee eea_summary.json
+          echo "--- first lines of the table ---"
+          head -5 eea_out/eea_obs_*.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture-summary
+          path: |
+            capture_summary.json
+            eea_summary.json
+            capture_out/manifest_*.json
+          retention-days: 14

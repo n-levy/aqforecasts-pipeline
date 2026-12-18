@@ -1,0 +1,30 @@
+# Writes a partial lock (lead max 47, after 13:07 UTC) for a throw-away day to a
+# throw-away prefix of the bucket (test_tmp/<run id>/, never locked/ or dryrun/locked/),
+# checks the manifest, and deletes the prefix.  Manual; changes nothing else.
+name: Test partial lock (throw-away prefix)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Partial lock against the real bucket
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_TEST_PREFIX: test_tmp/${{ github.run_id }}
+          RUN_R2_TESTS: "1"
+        run: python -m unittest discover -s tests -p "test_partial_lock.py" -v

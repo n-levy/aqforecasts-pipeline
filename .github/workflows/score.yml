@@ -1,0 +1,122 @@
+# Scores the target times whose observation day is frozen (see lock-day.yml) and not
+# yet scored, from the frozen files; it downloads nothing.
+# Scheduled runs are dry runs: they read forecasts from dryrun/locked/ and
+# store under dryrun/.  Nothing is published.
+name: Score due targets
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (read and store under dryrun/)"
+        type: boolean
+        default: true
+  # Shortly after 00 and 16 UTC, when a target time turns 48 hours old, with a
+  # second attempt 30 minutes later (GitHub drops some scheduled runs).
+  schedule:
+    - cron: "20,50 0,16 * * *"
+
+permissions:
+  contents: write   # the "Publish records" step pushes to the records branch
+
+concurrency:
+  group: score
+  cancel-in-progress: false
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.16"
+      - run: pip install -r requirements.txt
+      - name: Score
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -- --out score_out
+          if [ "$DRY_RUN" != "false" ]; then set -- "$@" --dry-run; fi
+          python -m eaqf.score_run "$@"
+      - name: Board
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -- --out board_out
+          if [ "$DRY_RUN" != "false" ]; then set -- "$@" --dry-run; fi
+          python -m eaqf.board_run "$@"
+      - name: Complete pending timestamps
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          pip install -r requirements-ots.txt
+          set -- --out ots_out
+          if [ "$DRY_RUN" != "false" ]; then set -- "$@" --dry-run; fi
+          python -m eaqf.ots_upgrade "$@"
+      # Shadow series G (unpublished): the paper's pooled recalibration, computed for
+      # every locked day once the archive holds that day's RAW (eaqf/shadow_g.py).
+      # Stored under shadow/ (dryrun/shadow/ in dry runs); never scored, released or
+      # published.  Non-fatal: it never affects the lock, scores or the board.
+      # Needs a read-only R2 token for the archive bucket (secrets ARCHIVE_R2_*).
+      - name: Shadow G
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          ARCHIVE_R2_ACCESS_KEY_ID: ${{ secrets.ARCHIVE_R2_ACCESS_KEY_ID }}
+          ARCHIVE_R2_SECRET_ACCESS_KEY: ${{ secrets.ARCHIVE_R2_SECRET_ACCESS_KEY }}
+          ARCHIVE_R2_BUCKET: ${{ vars.ARCHIVE_R2_BUCKET }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -- --catch-up --out shadow_out
+          if [ "$DRY_RUN" != "false" ]; then set -- "$@" --dry-run; fi
+          python -m eaqf.shadow_g "$@"
+      # Forecast files go to the public bucket once their last target time has
+      # passed (protocol §5); observations never do.  Non-fatal.
+      - name: Release forecasts
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_PUBLIC_BUCKET: ${{ vars.R2_PUBLIC_BUCKET }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -- --out release_out
+          if [ "$DRY_RUN" != "false" ]; then set -- "$@" --dry-run; fi
+          python -m eaqf.release "$@"
+      # Public record (protocol §5): manifests, proofs, scores and the board are
+      # committed to the "records" branch.  Non-fatal: it never affects the lock.
+      - name: Publish records
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set --
+          if [ "$DRY_RUN" != "false" ]; then set -- --dry-run; fi
+          .github/publish_records.sh "$@"

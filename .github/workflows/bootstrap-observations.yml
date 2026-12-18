@@ -1,0 +1,48 @@
+# One-off: freezes the 33 days before the first normal freeze (day D-3), so that the
+# contender window is complete.  One EEA download; the files are flagged
+# "backfilled": true with their retrieval time.  Days already frozen are skipped, so
+# running it twice is harmless.  Manual.
+name: Bootstrap frozen observations
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Issue day YYYY-MM-DD the bootstrap precedes (empty = today, UTC)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run (store under dryrun/)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lock-day
+  cancel-in-progress: false
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Bootstrap
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          RUN_DATE: ${{ inputs.date }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -- --bootstrap --out bootstrap_out
+          if [ -n "$RUN_DATE" ]; then set -- "$@" --date "$RUN_DATE"; fi
+          if [ "$DRY_RUN" != "false" ]; then set -- "$@" --dry-run; fi
+          python -m eaqf.obs_freeze "$@"

@@ -1,0 +1,4 @@
+series,block_days,n_2025,clip,share_clipped_2025,mean,sd,acf1_2024H2,acf1_2025,eproc_first_block_ge_20,eproc_first_day_ge_20,cs_two_sided_final,first_half_alone_day,second_half_alone_day
+aggregate,1,365,0.29,0.0,0.0639,0.0527,0.78,0.75,104,104,"(0.0335, 0.0943)",104,55
+aggregate,7,52,0.26,0.0,0.0642,0.0386,0.51,0.27,50,350,"(-0.1053, 0.2337)",-1,-1
+aggregate,14,26,0.23,0.0,0.0642,0.0308,0.56,0.23,-1,-1,"(-0.2305, 0.3589)",-1,-1

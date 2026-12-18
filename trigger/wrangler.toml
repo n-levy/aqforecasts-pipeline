@@ -1,0 +1,22 @@
+name = "aqforecasts-trigger"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+# The Worker only runs on its cron triggers and serves no web address, so it
+# gets no workers.dev URL (and needs no workers.dev subdomain).
+workers_dev = false
+
+# Must match the keys of WORKFLOW_FOR_CRON in worker.js.  Times are UTC.
+[triggers]
+crons = ["7,37 7-13 * * *", "20,50 0,16 * * *"]
+
+# Write-only use: a small record of each run, under trigger-log/ (no secrets).
+[[r2_buckets]]
+binding = "LOG"
+bucket_name = "aqforecasts-data"
+
+[vars]
+DRY_RUN = "true"
+
+[observability]
+enabled = true

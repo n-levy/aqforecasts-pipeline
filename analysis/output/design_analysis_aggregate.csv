@@ -1,0 +1,6 @@
+variant,days_scored,mean_x,sd_x,final_lo,final_hi,first_day_excluding_zero
+"A  normalised MSE diff, c=2",365,0.0645,0.0544,-0.0318,0.1608,
+"A' same, clipped at +-0.5, c=1",365,0.0645,0.0544,0.0145,0.1144,290.0
+"A'' same, clipped at +-0.25, c=0.5",365,0.0639,0.0527,0.0361,0.0917,172.0
+"D  station win share - 1/2, c=1",365,0.0251,0.0456,-0.023,0.0732,
+"C  normalised MSE diff, asymptotic",365,0.0645,0.0544,0.0556,0.0734,21.0

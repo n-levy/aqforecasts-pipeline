@@ -1,0 +1,14 @@
+# OpenTimestamps client for the "Timestamp the manifest" step of lock-day.yml and the proof
+# upgrade in score.yml. Pinned to exactly what the lock installed on 8 and 9 Dec 2026
+# (runs 48041563366 and 48298294745), so the timestamp step's software is part of the
+# pinned lock path (protocol v1.0 candidate §14). Dependencies already pinned in
+# requirements.txt (requests, certifi, ...) are not repeated here.
+opentimestamps-client==0.8.0
+opentimestamps==0.5.0
+python-bitcoinlib==0.12.2
+pycryptodomex==3.24.2
+GitPython==3.2.1
+gitdb==4.0.12
+smmap==5.0.3
+PySocks==1.7.1
+platformdirs==4.14.10
