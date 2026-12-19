@@ -1,0 +1,636 @@
+{
+  "contender": {
+    "definition": "pooled recalibration: per pollutant and slot, OLS of (obs - CAMS-MOS) on {1, RAW, CAMS-MOS} over [t - 30 d - 48 h, t - 48 h), ridge 1e-6, fallback below 200 records; G of the registered protocols OSF 2ehj9 and zce98",
+    "file_role": "contender_g",
+    "name": "PR30",
+    "secondary_unscored": [
+      "contender_30d_rbc"
+    ],
+    "value_column": "g_ugm3"
+  },
+  "contender_g": {
+    "cells_without_forecast": [],
+    "fallback": 0,
+    "history_days_without_raw": [],
+    "history_records": 483541,
+    "history_records_with_raw": 483541,
+    "issued": 17613,
+    "rows": 17613,
+    "without_raw": 0
+  },
+  "contender_input": {
+    "frozen_days_missing": [],
+    "frozen_days_unreadable": [],
+    "frozen_days_used": 31,
+    "tail": {
+      "bytes": 166814,
+      "download_seconds": 401,
+      "errors": 0,
+      "file": "observations_tail_2026-12-19.csv.gz",
+      "files": 9984,
+      "issue_day": "2026-12-19",
+      "retrieved_utc": "2026-12-19T10:07:38+00:00",
+      "rows": 22371,
+      "sha256": "a282e9d93b99be567dc77df42611f61eb9f0faf59ac8eb9806b5f93c348c4638",
+      "source": "downloaded by the lock",
+      "urls": 9984
+    },
+    "window_days": 33
+  },
+  "deadline_utc": "2026-12-19T14:00+00:00",
+  "files": {
+    "cams_archive": {
+      "bytes": 4496587,
+      "file": "cams_2026-12-19.zip",
+      "sha256": "9515d9b2e4740fcc69ffd8ad435b089196eadd667ff23eaf83605220819dc72c"
+    },
+    "cams_slots": {
+      "bytes": 2152063,
+      "file": "cams_slots_2026-12-19.csv",
+      "sha256": "4484324f6b6d1a587f22ae157899130eb600cc2da718e905d3471122ad2cd74c"
+    },
+    "cams_table": {
+      "bytes": 4383143,
+      "file": "cams_2026-12-19.csv.gz",
+      "sha256": "a5eadb3934d3f24c7041f95d6867d5c743d638e440a494ecfdc418e4b3395aa1"
+    },
+    "contender_30d_rbc": {
+      "bytes": 1616145,
+      "file": "contender_30d_rbc_2026-12-19.csv",
+      "sha256": "697e0251ed79955739cb9b558f1647ab2a2e24656faea4ae80aad102ceee4b72"
+    },
+    "contender_g": {
+      "bytes": 2482862,
+      "file": "contender_g_2026-12-19.csv",
+      "sha256": "b8c3e8d9199d06d3dad5409eb94c61554076bf06bc2023cee10b0ff1c629fc70"
+    },
+    "contender_tail_observations": {
+      "bytes": 166814,
+      "file": "observations_tail_2026-12-19.csv.gz",
+      "sha256": "a282e9d93b99be567dc77df42611f61eb9f0faf59ac8eb9806b5f93c348c4638"
+    },
+    "raw40": {
+      "bytes": 1428671,
+      "file": "raw40_2026-12-19.csv.gz",
+      "sha256": "fa848943d75c0e03078e26d0940abec9e80128253937b3cd42fd9864f1fcba81"
+    }
+  },
+  "hash": "sha256",
+  "input_files": [
+    {
+      "age_hours": 132.5,
+      "backfilled": true,
+      "bytes": 1113851,
+      "day": "2026-11-16",
+      "file": "observations_2026-11-16.csv.gz",
+      "frozen_utc": "2026-11-22T11:28:57+00:00",
+      "key": "dryrun/observations/2026/11/16/observations_2026-11-16.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "6250a65812eb2a473cc009f01a37a3681d89c8fd5400a7e5eb546550f18f1788"
+    },
+    {
+      "age_hours": 108.5,
+      "backfilled": true,
+      "bytes": 1117792,
+      "day": "2026-11-17",
+      "file": "observations_2026-11-17.csv.gz",
+      "frozen_utc": "2026-11-22T11:28:57+00:00",
+      "key": "dryrun/observations/2026/11/17/observations_2026-11-17.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "baa235adef125694a78c8d292d4c29da0b12a309b24686493b7dee34d92f6eed"
+    },
+    {
+      "age_hours": 84.5,
+      "backfilled": true,
+      "bytes": 1111857,
+      "day": "2026-11-18",
+      "file": "observations_2026-11-18.csv.gz",
+      "frozen_utc": "2026-11-22T11:28:57+00:00",
+      "key": "dryrun/observations/2026/11/18/observations_2026-11-18.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "73fcaccbb1566b2ae09f343997d4341568658b6ebd82a1f0d6ba942d69c71b4d"
+    },
+    {
+      "age_hours": 60.7,
+      "backfilled": false,
+      "bytes": 1100587,
+      "day": "2026-11-19",
+      "file": "observations_2026-11-19.csv.gz",
+      "frozen_utc": "2026-11-22T11:39:24+00:00",
+      "key": "dryrun/observations/2026/11/19/observations_2026-11-19.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "5ebb57f4d712f697c0600dbc7711471733e81138e04f34dc4f660b0885f7ab1f"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 1105491,
+      "day": "2026-11-20",
+      "file": "observations_2026-11-20.csv.gz",
+      "frozen_utc": "2026-11-23T07:14:44+00:00",
+      "key": "dryrun/observations/2026/11/20/observations_2026-11-20.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "4f3a05a9f278a0835beb8c6329c062dad09fd366abcfd2b9812d906e8520da04"
+    },
+    {
+      "age_hours": 56.3,
+      "backfilled": false,
+      "bytes": 1050129,
+      "day": "2026-11-21",
+      "file": "observations_2026-11-21.csv.gz",
+      "frozen_utc": "2026-11-24T07:15:17+00:00",
+      "key": "dryrun/observations/2026/11/21/observations_2026-11-21.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "36d186215d7bbefb84d5f8c618ba480fb674ef06f031a8d4b13e8bb6cd8488c7"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 1101003,
+      "day": "2026-11-22",
+      "file": "observations_2026-11-22.csv.gz",
+      "frozen_utc": "2026-11-25T07:12:39+00:00",
+      "key": "dryrun/observations/2026/11/22/observations_2026-11-22.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "533830941584acf578cbb40e94757d05da8ad62a23b09144af25ac6000351d09"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 1017411,
+      "day": "2026-11-23",
+      "file": "observations_2026-11-23.csv.gz",
+      "frozen_utc": "2026-11-26T07:14:10+00:00",
+      "key": "dryrun/observations/2026/11/23/observations_2026-11-23.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "36b24ea3e4ef6f3c10d521921dd34eb32bbbf14867fa082984fdd434cc4864a3"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 971505,
+      "day": "2026-11-24",
+      "file": "observations_2026-11-24.csv.gz",
+      "frozen_utc": "2026-11-27T07:13:36+00:00",
+      "key": "dryrun/observations/2026/11/24/observations_2026-11-24.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "307b04bda92accb83b9d47bbb0550ddc8dc66af0e5d65c2b64e828a09224d3b1"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 965836,
+      "day": "2026-11-25",
+      "file": "observations_2026-11-25.csv.gz",
+      "frozen_utc": "2026-11-28T07:11:29+00:00",
+      "key": "dryrun/observations/2026/11/25/observations_2026-11-25.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "28c1295cf7d42715837e63da570f4b71f2c0e8c5332af431a2c39f2df7d11fd0"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 970428,
+      "day": "2026-11-26",
+      "file": "observations_2026-11-26.csv.gz",
+      "frozen_utc": "2026-11-29T07:13:13+00:00",
+      "key": "dryrun/observations/2026/11/26/observations_2026-11-26.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "fdc4214d542f7b0a50a4ed5ebfbaae00760293198bb2c5ff5297f7d704968897"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 976278,
+      "day": "2026-11-27",
+      "file": "observations_2026-11-27.csv.gz",
+      "frozen_utc": "2026-11-30T07:13:52+00:00",
+      "key": "dryrun/observations/2026/11/27/observations_2026-11-27.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "20cf58a9b0f933bacdfc54ed8d0ce7a86f110cf13ebb43ffe876aa4813c59d3b"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 968701,
+      "day": "2026-11-28",
+      "file": "observations_2026-11-28.csv.gz",
+      "frozen_utc": "2026-12-01T07:14:03+00:00",
+      "key": "dryrun/observations/2026/11/28/observations_2026-11-28.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "b5f83608547b058a4bdecee84bdd3e0b65feb1a86fc100213dcd998f864921eb"
+    },
+    {
+      "age_hours": 53.3,
+      "backfilled": false,
+      "bytes": 967511,
+      "day": "2026-11-29",
+      "file": "observations_2026-11-29.csv.gz",
+      "frozen_utc": "2026-12-02T04:17:30+00:00",
+      "key": "dryrun/observations/2026/11/29/observations_2026-11-29.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "3c93c687619e3ed3d731ea9306ca36b2e3fb3799a61db724ca79ee3b7293bf31"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 956239,
+      "day": "2026-11-30",
+      "file": "observations_2026-11-30.csv.gz",
+      "frozen_utc": "2026-12-03T07:13:56+00:00",
+      "key": "dryrun/observations/2026/11/30/observations_2026-11-30.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "cc5bf19ad9b00417bada56b1b65f49616b357b8af6ed0391efd970a31d25a4e5"
+    },
+    {
+      "age_hours": 56.1,
+      "backfilled": false,
+      "bytes": 971742,
+      "day": "2026-12-01",
+      "file": "observations_2026-12-01.csv.gz",
+      "frozen_utc": "2026-12-04T07:03:19+00:00",
+      "key": "dryrun/observations/2026/12/01/observations_2026-12-01.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "93b93e2063c94cd20a71ae112a3bbc44a2eee468756c0cf0cee6e980c7b918db"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 982828,
+      "day": "2026-12-02",
+      "file": "observations_2026-12-02.csv.gz",
+      "frozen_utc": "2026-12-05T07:11:44+00:00",
+      "key": "dryrun/observations/2026/12/02/observations_2026-12-02.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "fe55c30156824575f3a2b04533c1e93793cf433737cb3cf088a55fb1923974f0"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 989878,
+      "day": "2026-12-03",
+      "file": "observations_2026-12-03.csv.gz",
+      "frozen_utc": "2026-12-06T07:13:25+00:00",
+      "key": "dryrun/observations/2026/12/03/observations_2026-12-03.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "02f44c82586b0165b926ce09d2046c221045143ca1b75ae49349c64002a30141"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 919631,
+      "day": "2026-12-04",
+      "file": "observations_2026-12-04.csv.gz",
+      "frozen_utc": "2026-12-07T07:12:31+00:00",
+      "key": "dryrun/observations/2026/12/04/observations_2026-12-04.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "6e23c21b92b2d40f1770b422c1a3c0977fe250e41f14f2e547208db651918f2c"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 917676,
+      "day": "2026-12-05",
+      "file": "observations_2026-12-05.csv.gz",
+      "frozen_utc": "2026-12-08T07:12:42+00:00",
+      "key": "dryrun/observations/2026/12/05/observations_2026-12-05.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "7a8847f73cc9209f565a56c0c95bcab0a5caadc434a9ed133e456c0ca415f7de"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 908763,
+      "day": "2026-12-06",
+      "file": "observations_2026-12-06.csv.gz",
+      "frozen_utc": "2026-12-09T07:14:13+00:00",
+      "key": "dryrun/observations/2026/12/06/observations_2026-12-06.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "5763b1039eb1f19a09468f779939231158bdeff11fcb8b2ca98ab81c6d25d9d8"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 898557,
+      "day": "2026-12-07",
+      "file": "observations_2026-12-07.csv.gz",
+      "frozen_utc": "2026-12-10T07:12:02+00:00",
+      "key": "dryrun/observations/2026/12/07/observations_2026-12-07.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "01250a1f5390a7a3f1c34cecb573f9d04e886d0e6f13e520f521ae4718e6f45e"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 912359,
+      "day": "2026-12-08",
+      "file": "observations_2026-12-08.csv.gz",
+      "frozen_utc": "2026-12-11T07:13:58+00:00",
+      "key": "dryrun/observations/2026/12/08/observations_2026-12-08.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "4bed94233bed1c05b2e710726b727544d7a50fcc531f61e8011ac7de9503befa"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 955577,
+      "day": "2026-12-09",
+      "file": "observations_2026-12-09.csv.gz",
+      "frozen_utc": "2026-12-12T07:12:13+00:00",
+      "key": "dryrun/observations/2026/12/09/observations_2026-12-09.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "9d3cb44b6a2a29328b5da2d0bdc2c96fa0e36ff7d46ed9fa62d1006f22e18047"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 927447,
+      "day": "2026-12-10",
+      "file": "observations_2026-12-10.csv.gz",
+      "frozen_utc": "2026-12-13T07:11:47+00:00",
+      "key": "dryrun/observations/2026/12/10/observations_2026-12-10.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "192f3b93fd294de641e7a36d2d927d6e784fb6e857abb132f07b43149aa27152"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 889857,
+      "day": "2026-12-11",
+      "file": "observations_2026-12-11.csv.gz",
+      "frozen_utc": "2026-12-14T07:12:14+00:00",
+      "key": "dryrun/observations/2026/12/11/observations_2026-12-11.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "a2773827f552a1430dee7e3db3020377d55f75f56e952de85959385940c2d159"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 916765,
+      "day": "2026-12-12",
+      "file": "observations_2026-12-12.csv.gz",
+      "frozen_utc": "2026-12-15T07:12:14+00:00",
+      "key": "dryrun/observations/2026/12/12/observations_2026-12-12.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "2fa9d941ced5b7482c0396f30a98fcd28146fd63bace61653922dc4f2887a13d"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 1020973,
+      "day": "2026-12-13",
+      "file": "observations_2026-12-13.csv.gz",
+      "frozen_utc": "2026-12-16T07:14:44+00:00",
+      "key": "dryrun/observations/2026/12/13/observations_2026-12-13.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "9ffd5b83d207ccf27055483a3cebc097bb17f0871de35705d614c3ad26c75002"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 1010305,
+      "day": "2026-12-14",
+      "file": "observations_2026-12-14.csv.gz",
+      "frozen_utc": "2026-12-17T07:11:40+00:00",
+      "key": "dryrun/observations/2026/12/14/observations_2026-12-14.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "86ff54ecea7d8854cf269d45b5deaf6590be7f9d268ed9451b0d6e79939246cb"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 1014819,
+      "day": "2026-12-15",
+      "file": "observations_2026-12-15.csv.gz",
+      "frozen_utc": "2026-12-18T07:13:44+00:00",
+      "key": "dryrun/observations/2026/12/15/observations_2026-12-15.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "b6b4ec66158a5ea38c45e623d7b4711ee0130911894532e1d5e9713ca0309c03"
+    },
+    {
+      "age_hours": 56.2,
+      "backfilled": false,
+      "bytes": 1021378,
+      "day": "2026-12-16",
+      "file": "observations_2026-12-16.csv.gz",
+      "frozen_utc": "2026-12-19T07:11:57+00:00",
+      "key": "dryrun/observations/2026/12/16/observations_2026-12-16.csv.gz",
+      "role": "observations_frozen_day",
+      "sha256": "3feb7193e8450e2327192144e7dc8a727bc9bdc32a1a27b7b04eab00b8fcec58"
+    }
+  ],
+  "issue_date": "2026-12-19",
+  "late": false,
+  "locked_utc": "2026-12-19T10:19:07+00:00",
+  "missing_slots": [],
+  "partial": false,
+  "raw_history": {
+    "days_without_raw": [],
+    "files": [
+      {
+        "day": "2026-11-17",
+        "key": "shadow_inputs/raw40/raw40_2026-11-17.parquet",
+        "sha256": "1321c5e1f4312ab0a09333eed24689021bfc95a167b64d659b2b5384f9a58db8",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-18",
+        "key": "shadow_inputs/raw40/raw40_2026-11-18.parquet",
+        "sha256": "a01578e38c844d7dfd464c2a7ee3ba969e88970d932a2b2d6c7f1f7b5101af74",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-19",
+        "key": "shadow_inputs/raw40/raw40_2026-11-19.parquet",
+        "sha256": "94e277c2a7b5ffd6d761353f3a4f8136c150323b67df7a04e88cd28e1dbe32af",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-20",
+        "key": "shadow_inputs/raw40/raw40_2026-11-20.parquet",
+        "sha256": "997f3fd729f6e109575006af2c0dc32f0e0d638e3035808cdb4cd2410877a650",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-21",
+        "key": "shadow_inputs/raw40/raw40_2026-11-21.parquet",
+        "sha256": "b465236737f2de7d41cf1141b20c70c6d028865bc0186ebe2714922c464c4276",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-22",
+        "key": "shadow_inputs/raw40/raw40_2026-11-22.parquet",
+        "sha256": "3a781aea75ca99c913fa20c061708250cab5e7dea029d54514b340fe99e4a1f1",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-23",
+        "key": "shadow_inputs/raw40/raw40_2026-11-23.parquet",
+        "sha256": "e8cdde706c04d09fc2c7b5060255ca904f9df56e7b2a8aed3531fae92caaf761",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-24",
+        "key": "shadow_inputs/raw40/raw40_2026-11-24.parquet",
+        "sha256": "b35909b80a1e8b0aba7b7dc39239ff886b5971efb9fa4b6b9b12bcb92816ae22",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-25",
+        "key": "shadow_inputs/raw40/raw40_2026-11-25.parquet",
+        "sha256": "2fa58f7ffa9075aa391d7d43c506279e1dca69bf0bca36c3743897c8a55c9dcb",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-26",
+        "key": "shadow_inputs/raw40/raw40_2026-11-26.parquet",
+        "sha256": "a95ac70c92553bab0ac950000a5c1dc4c70f9dc8d514c93672e202fbc88d2610",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-27",
+        "key": "shadow_inputs/raw40/raw40_2026-11-27.parquet",
+        "sha256": "de7704850ee6c840b3b12b24eb4bd9c96f566592663d94a33eb2f460046e6ad5",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-28",
+        "key": "shadow_inputs/raw40/raw40_2026-11-28.parquet",
+        "sha256": "ca2bdc1bb72a7668c3e6207b40e9bc03bcf299fbd943b75a48d60969271bebf6",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-29",
+        "key": "shadow_inputs/raw40/raw40_2026-11-29.parquet",
+        "sha256": "f6bfe1de6ab53299a53d97fb0b4aa31418aa3297a85983688bacce1e4867be9e",
+        "source": "extract"
+      },
+      {
+        "day": "2026-11-30",
+        "key": "shadow_inputs/raw40/raw40_2026-11-30.parquet",
+        "sha256": "797b0d286726a167aa2b13a4709392bb2dd5488bd3f5aedfd9be898b4b3031b2",
+        "source": "extract"
+      },
+      {
+        "day": "2026-12-01",
+        "key": "shadow_inputs/raw40/raw40_2026-12-01.parquet",
+        "sha256": "91a63750d10b54a0fc624bd5352bd81f57d4bec79bcec038c85a8a345f8643de",
+        "source": "extract"
+      },
+      {
+        "day": "2026-12-02",
+        "key": "shadow_inputs/raw40/raw40_2026-12-02.parquet",
+        "sha256": "507495947ff9a1ecfa2f3c08b396901e8e2626a0da61e61e4eba223134fa98a5",
+        "source": "extract"
+      },
+      {
+        "day": "2026-12-03",
+        "key": "shadow_inputs/raw40/raw40_2026-12-03.parquet",
+        "sha256": "227e31a15e27b0b8cc30edf82450cd77acc33f45bf46ded0ae37adaa1f8ea4b2",
+        "source": "extract"
+      },
+      {
+        "day": "2026-12-04",
+        "key": "shadow_inputs/raw40/raw40_2026-12-04.parquet",
+        "sha256": "ea64df8a0a294fe91654891d5646fd7ac191aeff487682e1d57fff68678b30d1",
+        "source": "extract"
+      },
+      {
+        "day": "2026-12-05",
+        "key": "shadow_inputs/raw40/raw40_2026-12-05.parquet",
+        "sha256": "e08d902aa42f2bc60b8ec460e7875fdb0756e72097596909787b6a5145875dd3",
+        "source": "extract"
+      },
+      {
+        "day": "2026-12-06",
+        "key": "shadow_inputs/raw40/raw40_2026-12-06.parquet",
+        "sha256": "65e7cc22d079c046ab603acddf8440dd95ca7b716e0dc267607934cd1c4ff291",
+        "source": "extract"
+      },
+      {
+        "day": "2026-12-07",
+        "key": "shadow_inputs/raw40/raw40_2026-12-07.parquet",
+        "sha256": "671fd4740a984aefba772ab5a0e42d18c53f819ac608e625c560f9981a50c28c",
+        "source": "extract"
+      },
+      {
+        "day": "2026-12-08",
+        "key": "dryrun/locked/2026/12/08/raw40_2026-12-08.csv.gz",
+        "sha256": "2bc36198f180bc12e76e9aee6387cf77bc6c2b1ec9c9776a6a3aa14dff245910",
+        "source": "locked"
+      },
+      {
+        "day": "2026-12-09",
+        "key": "dryrun/locked/2026/12/09/raw40_2026-12-09.csv.gz",
+        "sha256": "be1e6ecf5d4c244f69de35c4ffb8cf72f91c850be440e6e39f2377d1d68499a9",
+        "source": "locked"
+      },
+      {
+        "day": "2026-12-10",
+        "key": "dryrun/locked/2026/12/10/raw40_2026-12-10.csv.gz",
+        "sha256": "72368669bd2118093ae3942c46dc442f75f4974bbe366a424c05d348011fec40",
+        "source": "locked"
+      },
+      {
+        "day": "2026-12-11",
+        "key": "dryrun/locked/2026/12/11/raw40_2026-12-11.csv.gz",
+        "sha256": "340c411d23f4b4811e52c4fb1aafa20230828895f86137eb7721cfab5646353e",
+        "source": "locked"
+      },
+      {
+        "day": "2026-12-12",
+        "key": "dryrun/locked/2026/12/12/raw40_2026-12-12.csv.gz",
+        "sha256": "040f07dc9240d4386d092e34cb295b687b6a584648c1b34df7d5c39767225110",
+        "source": "locked"
+      },
+      {
+        "day": "2026-12-13",
+        "key": "dryrun/locked/2026/12/13/raw40_2026-12-13.csv.gz",
+        "sha256": "2093b36720ea8aaefc359c7f09d8a825a02f41f53bf25062a20ac5a1e304af68",
+        "source": "locked"
+      },
+      {
+        "day": "2026-12-14",
+        "key": "dryrun/locked/2026/12/14/raw40_2026-12-14.csv.gz",
+        "sha256": "cd5f81e9b8f45da337590411fb19707fa1ceef002836912212178fcb719f7184",
+        "source": "locked"
+      },
+      {
+        "day": "2026-12-15",
+        "key": "dryrun/locked/2026/12/15/raw40_2026-12-15.csv.gz",
+        "sha256": "2fc4fafaca2801f9ffacd61c8c18087f96f6cf5722566b38456df6ab61ee1e54",
+        "source": "locked"
+      },
+      {
+        "day": "2026-12-16",
+        "key": "dryrun/locked/2026/12/16/raw40_2026-12-16.csv.gz",
+        "sha256": "04924dd7528055c29a31578adf6802d923c4ff9d7daa0a2bb3ab33983d065732",
+        "source": "locked"
+      },
+      {
+        "day": "2026-12-17",
+        "key": "dryrun/locked/2026/12/17/raw40_2026-12-17.csv.gz",
+        "sha256": "cf5f5c72f608a7bf5dfae7132abdc6da6f4f91ea057b5650725cf63c7ffab904",
+        "source": "locked"
+      },
+      {
+        "day": "2026-12-18",
+        "key": "dryrun/locked/2026/12/18/raw40_2026-12-18.csv.gz",
+        "sha256": "3a1dc4f0300c6e929de9d9ea110d4f924433f2bf01fb48520a1f20a9de9f65e4",
+        "source": "locked"
+      }
+    ]
+  },
+  "raw_step": {
+    "extract_seconds": 2.5,
+    "file": "raw40_2026-12-19.csv.gz",
+    "grid_file_bytes": 18822904,
+    "grid_file_sha256": "0b24cd86b37b6b2992939cc6dc788bea3a4b44ca74944a083a147df6059ea0b5",
+    "missing_cells": [],
+    "request_seconds": 42.3,
+    "requested_utc": "2026-12-19T10:09:50+00:00",
+    "rows": 79808,
+    "status": "complete"
+  },
+  "schema_version": 2
+}
