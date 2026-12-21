@@ -1,0 +1,351 @@
+{
+ "generated_utc": "2026-12-21T16:21Z",
+ "benchmark": "CAMS-MOS",
+ "contender": "PR30",
+ "reference": "CAMS raw ensemble (station values)",
+ "first_target_date": null,
+ "last_target_date": null,
+ "weeks_complete_through": "2026-12-13",
+ "parameters": {
+  "alpha": 0.05,
+  "e_threshold": 20.0,
+  "clip": 0.15,
+  "c": 0.3,
+  "min_days_per_week": 4,
+  "m_aggregate": 0.0056,
+  "m_cell": 0.0088,
+  "lambda_fractions": [
+   0.01,
+   0.02,
+   0.04,
+   0.08,
+   0.15,
+   0.25,
+   0.4,
+   0.6,
+   0.8
+  ]
+ },
+ "label_verified_improvement": false,
+ "aggregate": {
+  "weeks": 0,
+  "series": []
+ },
+ "cells": {
+  "no2_A": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "no2_B": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "no2_C": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "no2_D": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "o3_A": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "o3_B": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "o3_C": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "o3_D": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "pm10_A": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "pm10_B": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "pm10_C": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "pm10_D": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "pm25_A": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "pm25_B": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "pm25_C": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  },
+  "pm25_D": {
+   "days_scored": 0,
+   "days_below_floor": 0,
+   "days_no_locked_forecast": 0,
+   "mean_sampling_points": null,
+   "share_benchmark_rows_with_contender": null,
+   "rmse_benchmark": null,
+   "rmse_contender": null,
+   "rmse_raw": null,
+   "mae_benchmark": null,
+   "mae_contender": null,
+   "rmse_reduction": null,
+   "sequence": {
+    "weeks": 0,
+    "series": []
+   },
+   "e_bh_discovery": false
+  }
+ },
+ "daily": {
+  "date": [],
+  "cell": [],
+  "n": [],
+  "rmse_b": [],
+  "rmse_k": [],
+  "r": []
+ },
+ "score_files": 0,
+ "mode": "live",
+ "locks": {
+  "first_issue_day": "2026-12-21",
+  "on_time": 1,
+  "late": 0,
+  "missing": 0,
+  "partial": 0,
+  "on_time_streak": 1,
+  "days": [
+   {
+    "issue_date": "2026-12-21",
+    "status": "on time",
+    "manifest_written_utc": "2026-12-21T08:47+00:00",
+    "partial": false
+   }
+  ]
+ },
+ "country_counts": []
+}
