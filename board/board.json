@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-22T16:51Z",
+ "generated_utc": "2026-12-23T00:20Z",
  "benchmark": "CAMS-MOS",
  "contender": "PR30",
  "reference": "CAMS raw ensemble (station values)",
  "first_target_date": null,
  "last_target_date": null,
- "weeks_complete_through": "2026-12-13",
+ "weeks_complete_through": "2026-12-20",
  "parameters": {
   "alpha": 0.05,
   "e_threshold": 20.0,
