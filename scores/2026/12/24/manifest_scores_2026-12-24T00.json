@@ -1,0 +1,34 @@
+{
+  "files": {
+    "counts": {
+      "bytes": 5209,
+      "file": "counts_2026-12-24T00.csv",
+      "sha256": "f93d7b7983d1aab43c551a133b69a66a253706fe6daf2c4c26e97b48fe50c975"
+    },
+    "paired": {
+      "bytes": 788902,
+      "file": "paired_2026-12-24T00.csv",
+      "sha256": "d3e7ac8677188207289145b51d1d39b5439838382fbfee40ab1ab6be741e68e5"
+    },
+    "scores": {
+      "bytes": 1364,
+      "file": "scores_2026-12-24T00.csv",
+      "sha256": "5d522c295a3d91dbe0d3cd3930db7e44666af153c19af1f4dc810e9d9f3c100e"
+    }
+  },
+  "hash": "sha256",
+  "hours_after_target": 79.19,
+  "issue_date": "2026-12-24T00",
+  "kind": "scores",
+  "observations_retrieved_utc": "2026-12-27T07:11:06+00:00",
+  "observations_source": {
+    "age_hours": 56.2,
+    "backfilled": false,
+    "catch_up": false,
+    "frozen_day": "2026-12-24",
+    "frozen_utc": "2026-12-27T07:11:06+00:00",
+    "key": "observations/2026/12/24/observations_2026-12-24.csv.gz",
+    "sha256": "d6e8c67d9f6b7dc10c473bc20879759d18c9cb09512fa779fea4f5317155bed3"
+  },
+  "schema_version": 2
+}
