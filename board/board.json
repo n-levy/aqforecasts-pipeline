@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-29T16:51Z",
+ "generated_utc": "2026-12-30T00:21Z",
  "benchmark": "CAMS-MOS",
  "contender": "PR30",
  "reference": "CAMS raw ensemble (station values)",
  "first_target_date": "2026-12-21",
  "last_target_date": "2026-12-26",
- "weeks_complete_through": "2026-12-20",
+ "weeks_complete_through": "2026-12-27",
  "parameters": {
   "alpha": 0.05,
   "e_threshold": 20.0,
@@ -28,8 +28,25 @@
  },
  "label_verified_improvement": false,
  "aggregate": {
-  "weeks": 0,
-  "series": []
+  "weeks": 1,
+  "mean": 0.06617,
+  "lower": -0.15,
+  "upper": 0.15,
+  "e_value": 1.0531,
+  "e_value_max": 1.0531,
+  "threshold_reached": false,
+  "threshold_first_reached_week": null,
+  "series": [
+   {
+    "week_start": "2026-12-21",
+    "x": 0.06617,
+    "mean": 0.06617,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0531,
+    "cells": 16
+   }
+  ]
  },
  "cells": {
   "no2_A": {
@@ -45,8 +62,24 @@
    "mae_contender": 5.015,
    "rmse_reduction": 0.1319,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.14022,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0983,
+    "e_value_max": 1.0983,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.14022,
+      "mean": 0.14022,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0983
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -63,8 +96,24 @@
    "mae_contender": 5.546,
    "rmse_reduction": 0.1684,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.15,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.1029,
+    "e_value_max": 1.1029,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.15,
+      "mean": 0.15,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.1029
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -81,8 +130,24 @@
    "mae_contender": 5.123,
    "rmse_reduction": 0.04,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.04136,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0344,
+    "e_value_max": 1.0344,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.04136,
+      "mean": 0.04136,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0344
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -99,8 +164,24 @@
    "mae_contender": 5.934,
    "rmse_reduction": 0.0486,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.05088,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0418,
+    "e_value_max": 1.0418,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.05088,
+      "mean": 0.05088,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0418
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -117,8 +198,24 @@
    "mae_contender": 9.352,
    "rmse_reduction": 0.071,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.07188,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0572,
+    "e_value_max": 1.0572,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.07188,
+      "mean": 0.07188,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0572
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -135,8 +232,24 @@
    "mae_contender": 9.768,
    "rmse_reduction": 0.0628,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.06039,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0489,
+    "e_value_max": 1.0489,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.06039,
+      "mean": 0.06039,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0489
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -153,8 +266,24 @@
    "mae_contender": 9.841,
    "rmse_reduction": 0.0055,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.005,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0043,
+    "e_value_max": 1.0043,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.005,
+      "mean": 0.005,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0043
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -171,8 +300,24 @@
    "mae_contender": 11.343,
    "rmse_reduction": -0.0044,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": -0.00476,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 0.9958,
+    "e_value_max": 0.9958,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": -0.00476,
+      "mean": -0.00476,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 0.9958
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -189,8 +334,24 @@
    "mae_contender": 5.472,
    "rmse_reduction": 0.1016,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.10927,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0816,
+    "e_value_max": 1.0816,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.10927,
+      "mean": 0.10927,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0816
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -207,8 +368,24 @@
    "mae_contender": 6.302,
    "rmse_reduction": 0.0697,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.10482,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0789,
+    "e_value_max": 1.0789,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.10482,
+      "mean": 0.10482,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0789
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -225,8 +402,24 @@
    "mae_contender": 7.259,
    "rmse_reduction": 0.0128,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.01307,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0112,
+    "e_value_max": 1.0112,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.01307,
+      "mean": 0.01307,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0112
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -243,8 +436,24 @@
    "mae_contender": 8.007,
    "rmse_reduction": 0.0434,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.04333,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0359,
+    "e_value_max": 1.0359,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.04333,
+      "mean": 0.04333,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0359
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -261,8 +470,24 @@
    "mae_contender": 3.765,
    "rmse_reduction": 0.0946,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.11237,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0834,
+    "e_value_max": 1.0834,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.11237,
+      "mean": 0.11237,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0834
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -279,8 +504,24 @@
    "mae_contender": 4.158,
    "rmse_reduction": 0.1103,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.1277,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0919,
+    "e_value_max": 1.0919,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.1277,
+      "mean": 0.1277,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0919
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -297,8 +538,24 @@
    "mae_contender": 5.408,
    "rmse_reduction": 0.0073,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.00901,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0078,
+    "e_value_max": 1.0078,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.00901,
+      "mean": 0.00901,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0078
+     }
+    ]
    },
    "e_bh_discovery": false
   },
@@ -315,8 +572,24 @@
    "mae_contender": 6.144,
    "rmse_reduction": 0.0244,
    "sequence": {
-    "weeks": 0,
-    "series": []
+    "weeks": 1,
+    "mean": 0.02423,
+    "lower": -0.15,
+    "upper": 0.15,
+    "e_value": 1.0206,
+    "e_value_max": 1.0206,
+    "threshold_reached": false,
+    "threshold_first_reached_week": null,
+    "series": [
+     {
+      "week_start": "2026-12-21",
+      "x": 0.02423,
+      "mean": 0.02423,
+      "lower": -0.15,
+      "upper": 0.15,
+      "e_value": 1.0206
+     }
+    ]
    },
    "e_bh_discovery": false
   }
