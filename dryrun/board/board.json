@@ -1,5 +1,5 @@
 {
- "generated_utc": "2027-01-01T22:21Z",
+ "generated_utc": "2027-01-02T06:48Z",
  "benchmark": "CAMS-MOS",
  "contender": "PR30",
  "reference": "CAMS raw ensemble (station values)",
@@ -3938,7 +3938,7 @@
   "first_issue_day": "2026-11-14",
   "on_time": 34,
   "late": 3,
-  "missing": 11,
+  "missing": 12,
   "partial": 0,
   "on_time_streak": 0,
   "days": [
@@ -4226,6 +4226,12 @@
    },
    {
     "issue_date": "2026-12-31",
+    "status": "missing",
+    "manifest_written_utc": null,
+    "partial": false
+   },
+   {
+    "issue_date": "2027-01-01",
     "status": "missing",
     "manifest_written_utc": null,
     "partial": false
